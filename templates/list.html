@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CVE List</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid black; padding: 8px; }
+        tr:hover { background-color: #f2f2f2; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h2>CVE List</h2>
+
+<label>Results Per Page:</label>
+<select id="limit" onchange="loadData()">
+    <option value="10">10</option>
+    <option value="50">50</option>
+    <option value="100">100</option>
+</select>
+
+<table>
+    <thead>
+        <tr>
+            <th>CVE ID</th>
+            <th>Published Date</th>
+            <th>CVSS Score</th>
+        </tr>
+    </thead>
+    <tbody id="cveData"></tbody>
+</table>
+
+<script>
+function loadData() {
+    let limit = document.getElementById("limit").value;
+
+    fetch(`/cves/list?limit=${limit}`)
+        .then(response => response.json())
+        .then(data => {
+            let rows = "";
+            data.forEach(cve => {
+                rows += `
+                    <tr onclick="window.location.href='/ui/${cve.cve_id}'">
+                        <td>${cve.cve_id}</td>
+                        <td>${cve.published_date}</td>
+                        <td>${cve.cvss_v3 || cve.cvss_v2 || "N/A"}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById("cveData").innerHTML = rows;
+        });
+}
+
+loadData();
+</script>
+
+</body>
+</html>

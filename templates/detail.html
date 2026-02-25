@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CVE Details</title>
+</head>
+<body>
+
+<h2>CVE Details</h2>
+
+<div id="details"></div>
+
+<script>
+const cveId = window.location.pathname.split("/").pop();
+
+fetch(`/cves/${cveId}`)
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("details").innerHTML = `
+            <p><b>CVE ID:</b> ${data.cve_id}</p>
+            <p><b>Description:</b> ${data.description}</p>
+            <p><b>Published Date:</b> ${data.published_date}</p>
+            <p><b>Last Modified:</b> ${data.last_modified}</p>
+            <p><b>CVSS V2:</b> ${data.cvss_v2}</p>
+            <p><b>CVSS V3:</b> ${data.cvss_v3}</p>
+        `;
+    });
+</script>
+
+</body>
+</html>
